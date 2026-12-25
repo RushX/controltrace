@@ -1,11 +1,11 @@
 import duckdb
 
-# R1: commit is not the one that was merged
-sql = """
-SELECT p.number, p.author, r.reviewer
-FROM 'data/pull_requests.csv' p
-JOIN 'data/reviews.csv' r ON r.number = p.number
-WHERE r.approved_commit <> p.final_commit
+# R1: the change was approved, but nobody approved the final version
+sql = """ SELECT p.number, p.author, r.reviewer
+    FROM 'data/pull_requests.csv' p
+    JOIN 'data/reviews.csv' r ON r.number = p.number
+    LEFT JOIN 'data/reviews.csv' good ON good.number = p.number AND good.approved_commit = p.final_commit
+    WHERE r.approved_commit <> p.final_commit AND good.number IS NULL
 """
 for row in duckdb.sql(sql).fetchall():
     print("Code added after approval:", row)
