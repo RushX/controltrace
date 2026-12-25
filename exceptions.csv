@@ -1,0 +1,6 @@
+rule,problem,change,details
+R1,Code added after approval,2,"omar, maya"
+R2,No approval,3,lena
+R3,Approved by the same person,4,"tom, tom-side"
+R4,Approver had already left,5,"Sam, 2026-08-10, 2026-08-12"
+R5,Unknown approver,6,ghost
