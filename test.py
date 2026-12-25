@@ -42,3 +42,13 @@ WHERE r.approved_on > h.left_on
 """
 for row in duckdb.sql(sql).fetchall():
     print("Approver had already left:", row)
+
+# R5: the approver's account is not in the identity map
+sql = """
+SELECT r.number, r.reviewer
+FROM 'data/reviews.csv' r
+LEFT JOIN 'data/identity_map.csv' i ON i.account = r.reviewer
+WHERE i.account IS NULL
+"""
+for row in duckdb.sql(sql).fetchall():
+    print("Unknown approver:", row)
