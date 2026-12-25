@@ -63,7 +63,7 @@ with open("exceptions.csv", "w", newline="") as f:
 
 print(len(findings), "problems saved to exceptions.csv")
 
-total = duckdb.sql("SELECT COUNT(*) FROM 'data/pull_requests.csv'").fetchone()[0]
+total = duckdb.sql("SELECT COUNT(*) FROM 'data/pull_requests.csv'").fetchall()[0][0]
 flagged = len({row[2] for row in findings})
 
 print(total, "changes checked")
